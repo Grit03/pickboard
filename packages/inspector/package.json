@@ -1,0 +1,28 @@
+{
+  "name": "@pickboard/inspector",
+  "version": "0.0.0",
+  "description": "Inspect Yjs document internals: traffic, struct store, tombstones, state vectors.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "typescript": "~7.0.2",
+    "y-protocols": "^1.0.7",
+    "yjs": "13.6.33"
+  },
+  "peerDependencies": {
+    "yjs": "~13.6.33",
+    "y-protocols": "^1.0.0",
+    "react": "^19.0.0"
+  }
+}
