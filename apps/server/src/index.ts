@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { WebSocketServer } from 'ws';
+import { setupWSConnection } from './y-server.ts';
 
 const PORT = Number(process.env.PORT ?? 1234);
 const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public');
@@ -33,9 +34,8 @@ server.on('upgrade', (req, socket, head) => {
   const docName = decodeURIComponent(match[1]!);
 
   wss.handleUpgrade(req, socket, head, (ws) => {
-    // TODO(Day 1): attach this connection to the Yjs room for `docName`
-    console.log(`[ws] connected: ${docName}`);
-    ws.on('close', () => console.log(`[ws] closed: ${docName}`));
+    // TODO(Day 1): 직접 만든 room / protocol 구현으로 교체
+    setupWSConnection(ws, req, { docName });
   });
 });
 
