@@ -13,8 +13,10 @@
   "dependencies": {
     "@pickboard/inspector": "workspace:*",
     "@pickboard/shared": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
     "y-protocols": "^1.0.7",
     "y-websocket": "^3.1.0",
     "yjs": "13.6.33"
